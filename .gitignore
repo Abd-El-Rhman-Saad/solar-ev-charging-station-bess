@@ -1,0 +1,34 @@
+# MATLAB / Simulink temporary & generated files
+*.asv
+*.autosave
+*.slxc
+slprj/
+simulink_cache/
+
+# Altium Designer backups & logs
+*.bak
+History/
+Project Logs for*/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.nav
+*.snm
+
+# OS & IDE artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+qa/
+*:Zone.Identifier
