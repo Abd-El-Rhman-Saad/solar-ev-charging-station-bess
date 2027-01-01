@@ -63,7 +63,7 @@ The bidirectional chopper employs a Class-C half-bridge split-leg topology compr
 
 ### 3️⃣ Shoot-Through Prevention & Dead-Time Insertion
 
-To prevent catastrophic DC-link short circuits caused by simultaneous turn-on of $Q_1$ and $Q_2$, a mandatory hardware dead-time ($t_{\text{dead}} \approx 650\text{ ns}$ typ., $480$–$820\text{ ns}$ per IR2111 datasheet) is embedded in the gate driver logic (IR2111 / complementary PWM generator).
+To prevent catastrophic DC-link short circuits caused by simultaneous turn-on of $Q_1$ and $Q_2$, a mandatory hardware dead-time ($t_{\text{dead}} \approx 650\text{ ns}$ typ., $480\text{–}820\text{ ns}$ per IR2111 datasheet) is embedded in the gate driver logic (IR2111 / complementary PWM generator).
 
 ---
 
@@ -202,12 +202,13 @@ During the design, simulation, and hardware implementation of the bidirectional 
 
 ### 1. Shoot-Through Prevention & Half-Bridge Gate Isolation
 * **Physical Challenge:** In a totem-pole half-bridge configuration, MOSFET turn-off delay times ($t_{\text{off}} > t_{\text{on}}$) can lead to simultaneous conduction of $Q_1$ and $Q_2$, creating a dead short across the $600\text{ V}$ bus (or the battery pack) that destroys switching silicon within microseconds.
-* **Engineered Solution:** Implemented an optocoupled half-bridge gate driver circuit utilizing the **IR2111** driver paired with high-speed **6N139** optocouplers. The IR2111 internally enforces a deterministic hardware dead-time of $t_{\text{dead}} \approx 650\text{ ns}$ typ. ($480$–$820\text{ ns}$ per datasheet). In firmware, the complementary gating logic ($G_{\text{low}} = 1 - G_{\text{high}}$) guarantees that dual-high gate commands can never be synthesized.
+* **Engineered Solution:** Implemented an optocoupled half-bridge gate driver circuit utilizing the **IR2111** driver paired with high-speed **6N139** optocouplers. The IR2111 internally enforces a deterministic hardware dead-time of $t_{\text{dead}} \approx 650\text{ ns}$ typ. ($480\text{–}820\text{ ns}$ per datasheet). In firmware, the complementary gating logic ($G_{\text{low}} = 1 - G_{\text{high}}$) guarantees that dual-high gate commands can never be synthesized.
 * **Design Note:** The IR2111 internal hardware dead-time (datasheet typical $\approx 650\text{ ns}$, max $820\text{ ns}$ — confirm part lot) and complementary gating logic ($G_{\text{low}} = 1 - G_{\text{high}}$) prevent cross-conduction shoot-through across switching transitions.
 
 ### 2. Integrator Windup Elimination during Solar-Load Step Transients
 * **Physical Challenge:** Sudden load steps (such as EV fast charging initiation) or abrupt solar irradiance drops cause large instantaneous bus voltage errors ($e_v = V_{\text{dc}} - V_{\text{ref}}$). A standard PI controller continuously integrates this error, driving the internal state into deep saturation and causing massive bus overshoot ($> 15\%$) and prolonged settling times ($> 100\text{ ms}$).
 * **Engineered Solution:** Formulated a **Conditional Dynamic Anti-Windup Clamping** mechanism within the discrete controller. The accumulated integral error state is hard-clamped to $[-5.0, +5.0]$:
+
   $$\text{int\_err\_v} = \max(-5.0, \min(+5.0, \text{int\_err\_v}))$$
 * **Design Note:** Integrator state clamped to $[-5.0, +5.0]$; bus overshoot in the full-system closed-loop simulation peaks at $603.8\text{ V}$ on the $600.0\text{ V}$ bus ($\approx 0.63\%$).
 

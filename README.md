@@ -31,15 +31,15 @@
 > **My Role (Abd El-Rhman Muhammad Saad):** Sole designer of the **Two-Quadrant Chopper** PCB; built and bench-tested it; reviewed and manually reworked the **Interleaved Boost** board; assembled the **EV Buck Charger**; reviewed and debugged embedded PWM firmware (written primarily by teammate Mai Nagah Ali); and built an independent Simulink model of the BESS/2Q chopper subsystem.
 
 ### Table of Contents
-- [Master Architecture Overview](#-master-architecture-overview)
+- [Master Architecture Overview](#master-architecture-overview)
 - [Executive Summary & Specifications](#-executive-summary--key-engineering-specifications)
-- [Energy Management System (EMS)](#-energy-management-system-ems--power-balancing)
+- [Energy Management System (EMS)](#energy-management-system-ems--power-balancing)
 - [Results Summary (Evidence-Indexed)](#results-summary-evidence-indexed)
 - [Modular Repository Tour](#-interactive-modular-repository-tour)
 - [Hardware Prototyping & Bench Testing](#-hardware-prototyping--bench-testing)
 - [Documentation & Quickstart](#-project-documentation--academic-thesis)
 - [Team, Supervision & Individual Contribution](#-engineering-team--academic-supervision)
-- [Limitations](#-limitations)
+- [Limitations](#limitations)
 
 ---
 

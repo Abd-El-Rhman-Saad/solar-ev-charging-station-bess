@@ -73,7 +73,7 @@ The Simulink model numerically solves the implicit transcendental I-V equation t
   <img src="images/curves_model_300dpi.png" width="85%" alt="Simulink PV Characteristic Curve Extraction Model" />
 </p>
 
-### Non-Linear Characteristic Curves (1000 W/m², 45 °C)
+### Non-Linear Characteristic Curves (1000 W/m², 45 °C) — Simulation Results
 
 The resulting characteristic curves confirm exact alignment with single-diode physics, displaying the maximum power knee at $V_{\text{mp}} \approx 18.7\text{ V}$, $I_{\text{mp}} \approx 5.1\text{ A}$, and peak power $P_{\text{max}} \approx 95\text{ W}$ ($V_{\text{oc}} = 22.94\text{ V}$, $I_{\text{sc}} = 5.56\text{ A}$):
 

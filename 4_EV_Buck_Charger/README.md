@@ -40,7 +40,7 @@ In practical power electronics, theoretical duty cycles derived from idealized c
 
 Applying volt-second balance across the energy storage inductor over a complete switching period ($T_{\text{sw}}$) under non-ideal conduction losses:
 
-$$\int_{0}^{T_{\text{sw}}} v_L(t)\, dt = 0$$
+$$\int_{0}^{T_{\text{sw}}} v_L(t)\ dt = 0$$
 
 During the switch ON-interval ($0 \le t \le D_u T_{\text{sw}}$):
 $$v_{L,\text{on}} = V_{\text{in}} - I_L \cdot r_{\text{DS(on)}} - I_L \cdot r_L - V_o$$
@@ -134,7 +134,7 @@ Shows terminal voltage climbing to $420.0\text{ V}$, the automatic transition po
   <img src="images/Buck_CCCV_Scope.png" width="90%" alt="Complete Dynamic CC/CV Charging Cycle Waveform" />
 </p>
 
-### 7. High-Resolution 300 DPI Multi-Subplot Battery Dynamics
+### 7. High-Resolution 300 DPI Multi-Subplot Battery Dynamics — Simulation Results
 Full-scale telemetry displaying instantaneous battery voltage ($V_{\text{bat}}$), charging current ($I_{\text{bat}}$), and State of Charge ($SOC$):
 
 <p align="center">
@@ -142,7 +142,7 @@ Full-scale telemetry displaying instantaneous battery voltage ($V_{\text{bat}}$)
 </p>
 
 ### 8. Zoomed Waveform View in CV Mode
-Close-up transient scope showing sub-$0.1\text{ V}$ voltage ripple and stable current regulation:
+Close-up transient scope showing $<0.1\text{ V}$ voltage ripple and stable current regulation:
 
 <p align="center">
   <img src="images/buck_cccv_zoomed_ripple_300dpi.png" width="85%" alt="Zoomed Waveform View in CV Mode" />
